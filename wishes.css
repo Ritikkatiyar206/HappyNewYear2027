@@ -475,7 +475,8 @@ button:hover {
 
   .signature {
     margin-top: 13px;
-    font-size: 25px;
+    font-size: 24px;
+    font-family: 'Great Vibes', cursive;
   }
 
   h2 {
@@ -552,6 +553,7 @@ button:hover {
 
   .signature {
     font-size: 23px;
+    font-family: 'Great Vibes', cursive;
   }
 
   h2 {
