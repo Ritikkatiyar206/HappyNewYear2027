@@ -1,5 +1,5 @@
 
-const TEST_MODE = false;
+const TEST_MODE = true;
 
 const targetDate = TEST_MODE
   ? Date.now() + 10000
