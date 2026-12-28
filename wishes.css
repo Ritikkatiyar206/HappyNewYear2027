@@ -1,0 +1,597 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: 'Poppins', sans-serif;
+  color: white;
+
+  background:
+    radial-gradient(circle at 50% 20%, #452477, transparent 45%),
+    linear-gradient(135deg, #06091b, #17103a, #2c1043);
+}
+
+/* FIREWORKS */
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* GREETING CARD */
+
+.card {
+  position: relative;
+  z-index: 2;
+
+  width: 650px;
+  height: 610px;
+  max-height: calc(100vh - 24px);
+
+  padding: 22px 35px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  border: 1px solid #e8c46d;
+  border-radius: 22px;
+
+  background: linear-gradient(145deg, #17133aee, #2c1746ee);
+
+  box-shadow:
+    0 0 45px #c28aff33,
+    inset 0 0 35px #e5bb6b12;
+}
+
+/* DECORATION */
+
+.decoration {
+  color: #ffdb83;
+  font-size: 19px;
+  letter-spacing: 12px;
+}
+
+.welcome {
+  margin-top: 7px;
+  color: #e9ca82;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+/* HEADING */
+
+h1 {
+  margin-top: 7px;
+
+  font-family: 'Great Vibes', cursive;
+  font-size: 65px;
+  font-weight: 400;
+
+  line-height: 1.2;
+  color: #ffe4a0;
+
+  text-shadow: 0 0 20px #ffca62;
+}
+
+/* YEAR */
+
+.year {
+  font-size: 82px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 9px;
+
+  color: #ffd778;
+  text-shadow: 0 0 30px #c18aff;
+}
+
+/* GOLD LINE */
+
+.gold-line {
+  width: 150px;
+  height: 2px;
+  margin: 13px 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffdc83,
+    transparent
+  );
+}
+
+/* ENGLISH MESSAGE */
+
+.message {
+  color: #f4edff;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* HINDI MESSAGE */
+
+.hindi {
+  margin-top: 10px;
+  color: #f5dba2;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* SIGNATURE */
+
+.signature {
+  margin-top: 13px;
+
+  font-family: 'Great Vibes', cursive;
+  font-size: 25px;
+  color: #e5c8ff;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 24px;
+  letter-spacing: 2px;
+
+  color: #ffdc83;
+  text-shadow: 0 0 15px #d8a74f;
+}
+
+/* SHARE AND COPY BUTTONS */
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+button {
+  padding: 10px 23px;
+
+  border: 1px solid #f6d68c;
+  border-radius: 25px;
+
+  background: linear-gradient(135deg, #ffe9a9, #d9a63f);
+
+  color: #241338;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px #f6d68c;
+}
+
+/* BACK LINK */
+
+.back {
+  margin-top: 12px;
+
+  text-decoration: none;
+  color: #d6c4ff;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* BOTTOM DECORATION */
+
+.bottom {
+  position: absolute;
+  bottom: 12px;
+}
+
+/* SHORT LAPTOP SCREEN */
+
+@media (max-height: 700px) {
+  .card {
+    height: calc(100vh - 20px);
+    padding: 14px 30px;
+  }
+
+  .decoration {
+    font-size: 16px;
+  }
+
+  .welcome {
+    margin-top: 4px;
+    font-size: 9px;
+  }
+
+  h1 {
+    font-size: 54px;
+    margin-top: 3px;
+  }
+
+  .year {
+    font-size: 70px;
+  }
+
+  .gold-line {
+    margin: 8px 0;
+  }
+
+  .message,
+  .hindi {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .hindi {
+    margin-top: 7px;
+  }
+
+  .signature {
+    margin-top: 8px;
+    font-family: cursive;
+    font-size: 15px;
+  }
+
+  h2 {
+    font-size: 21px;
+    font-family: serif;
+  }
+
+  .actions {
+    margin-top: 9px;
+  }
+
+  button {
+    padding: 8px 19px;
+  }
+
+  .back {
+    margin-top: 8px;
+  }
+
+/* =================================
+   GREETING CARD ENTRY ANIMATION
+================================= */
+
+.card {
+  opacity: 0;
+  transform: translateY(70px) scale(0.75);
+  animation: cardEntrance 1.5s cubic-bezier(.16, 1, .3, 1) forwards;
+  transform-origin: center;
+}
+
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(70px) scale(0.75) rotateX(12deg);
+    filter: blur(10px);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.03) rotateX(0deg);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Card golden glow */
+.card {
+  animation:
+    cardEntrance 1.5s cubic-bezier(.16, 1, .3, 1) forwards,
+    cardGlow 3s ease-in-out 1.5s infinite alternate;
+}
+
+@keyframes cardGlow {
+  from {
+    box-shadow: 0 0 20px rgba(255, 215, 120, .2);
+  }
+
+  to {
+    box-shadow:
+      0 0 35px rgba(255, 215, 120, .5),
+      0 0 70px rgba(183, 138, 255, .25);
+  }
+}
+
+/* =================================
+   CARD TEXT ANIMATION
+================================= */
+
+/* Initial hidden state */
+.card .decoration,
+.card .welcome,
+.card h1,
+.card .year,
+.card .gold-line,
+.card .message,
+.card .hindi,
+.card .signature,
+.card h2,
+.card .actions,
+.card .back,
+.card .bottom {
+  opacity: 0;
+  animation: textReveal 0.9s ease forwards;
+}
+
+/* Text animation sequence */
+.card .decoration {
+  animation-delay: 0.5s;
+}
+
+.card .welcome {
+  animation-delay: 0.7s;
+}
+
+.card h1 {
+  animation-delay: 0.9s;
+}
+
+.card .year {
+  animation-delay: 1.2s;
+}
+
+.card .gold-line {
+  animation-delay: 1.5s;
+}
+
+.card .message {
+  animation-delay: 1.7s;
+}
+
+.card .hindi {
+  animation-delay: 1.9s;
+}
+
+.card .signature {
+  animation-delay: 2.1s;
+}
+
+.card h2 {
+  animation-delay: 2.3s;
+}
+
+.card .actions {
+  animation-delay: 2.5s;
+}
+
+.card .back {
+  animation-delay: 2.7s;
+}
+
+.card .bottom {
+  animation-delay: 2.9s;
+}
+
+/* Reveal effect */
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+
+@media screen and (max-width: 600px) {
+
+  body {
+    width: 100%;
+    min-height: 100svh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 15px 10px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+
+    padding: 28px 16px 45px;
+    margin: auto;
+
+    border-radius: 20px;
+    transform-origin: center;
+  }
+
+  .decoration {
+    font-size: 15px;
+    letter-spacing: 8px;
+  }
+
+  .welcome {
+    margin-top: 10px;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+  }
+
+  h1 {
+    margin-top: 12px;
+    font-size: clamp(42px, 12vw, 58px);
+    line-height: 1.2;
+  }
+
+  .year {
+    font-size: clamp(65px, 19vw, 85px);
+    letter-spacing: 5px;
+    line-height: 1.1;
+  }
+
+  .gold-line {
+    width: 120px;
+    margin: 13px 0;
+  }
+
+  .message {
+    font-size: 12px;
+    line-height: 1.7;
+    padding: 0 3px;
+  }
+
+  .hindi {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.8;
+    padding: 0 3px;
+  }
+
+  .signature {
+    margin-top: 13px;
+    font-size: 25px;
+  }
+
+  h2 {
+    margin-top: 5px;
+    font-size: 21px;
+    letter-spacing: 1.5px;
+  }
+
+  .actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  button {
+    padding: 11px 17px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .back {
+    margin-top: 18px;
+    font-size: 10px;
+  }
+
+  .bottom {
+    position: static;
+    margin-top: 20px;
+    font-size: 12px;
+  }
+}
+
+/* =================================
+   SMALL MOBILE SCREENS
+================================= */
+
+@media screen and (max-width: 360px) {
+
+  body {
+    padding: 10px 7px;
+  }
+
+  .card {
+    padding: 23px 12px 35px;
+    border-radius: 16px;
+  }
+
+  .decoration {
+    font-size: 13px;
+    letter-spacing: 6px;
+  }
+
+  .welcome {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  .year {
+    font-size: 65px;
+    letter-spacing: 3px;
+  }
+
+  .message,
+  .hindi {
+    font-size: 11px;
+  }
+
+  .signature {
+    font-size: 23px;
+  }
+
+  h2 {
+    font-size: 19px;
+  }
+
+  button {
+    padding: 10px 13px;
+    font-size: 9px;
+  }
+}
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .card .decoration,
+  .card .welcome,
+  .card h1,
+  .card .year,
+  .card .gold-line,
+  .card .message,
+  .card .hindi,
+  .card .signature,
+  .card h2,
+  .card .actions,
+  .card .back,
+  .card .bottom {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+}
